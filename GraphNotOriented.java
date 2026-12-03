@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 
 public class GraphNotOriented<T> extends Graph<T> {
-
     // arco di supporto per kruskal
     private static class Edge<T> implements Comparable<Edge<T>> {
         T source;

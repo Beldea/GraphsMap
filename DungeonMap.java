@@ -29,7 +29,8 @@ public final class DungeonMap {
 
             int parentesi = nodoTesto.indexOf('[');
             if (parentesi < 0) {
-                throw new IllegalArgumentException("Nodo senza lista di adiacenze: " + nodoTesto);
+                throw new IllegalArgumentException(
+                        "Nodo senza lista di adiacenze: " + nodoTesto);
             }
 
             String sorgente = nodoTesto.substring(0, parentesi).trim();
@@ -45,7 +46,9 @@ public final class DungeonMap {
             for (String adiacenza : adiacenze.split(";")) {
                 String[] dati = adiacenza.trim().split(":");
                 if (dati.length != 2) {
-                    throw new IllegalArgumentException("Adiacenza non valida '" + adiacenza + "' nel nodo " + sorgente);
+                    throw new IllegalArgumentException(
+                            "Adiacenza non valida '" + adiacenza
+                                    + "' nel nodo " + sorgente);
                 }
 
                 String destinazione = dati[0].trim();
@@ -59,7 +62,9 @@ public final class DungeonMap {
                 }
 
                 if (!Float.isFinite(distanza) || distanza < 0) {
-                    throw new IllegalArgumentException("La distanza deve essere finita e non negativa: " + distanza);
+                    throw new IllegalArgumentException(
+                            "La distanza deve essere finita e non negativa: "
+                                    + distanza);
                 }
 
                 mappa.graph.addEdge(sorgente, destinazione, distanza);
@@ -72,7 +77,8 @@ public final class DungeonMap {
 
     private static void validaId(String id) {
         if (id == null || !id.matches("\\d{4}")) {
-            throw new IllegalArgumentException("Identificativo nodo non valido (attese 4 cifre): " + id);
+            throw new IllegalArgumentException(
+                    "Identificativo nodo non valido (attese 4 cifre): " + id);
         }
     }
 
@@ -86,10 +92,12 @@ public final class DungeonMap {
 
     public List<String> shortestPath(String partenza, String destinazione) {
         if (!containsNode(partenza)) {
-            throw new IllegalArgumentException("Nodo sorgente inesistente: " + partenza);
+            throw new IllegalArgumentException(
+                    "Nodo sorgente inesistente: " + partenza);
         }
         if (!containsNode(destinazione)) {
-            throw new IllegalArgumentException("Nodo destinazione inesistente: " + destinazione);
+            throw new IllegalArgumentException(
+                    "Nodo destinazione inesistente: " + destinazione);
         }
 
         HashMap<String, Distance<String>> distanze = graph.dijkstra(partenza);
@@ -120,14 +128,6 @@ public final class DungeonMap {
         return percorso;
     }
 
-    /**
-     * Calcola l'albero di copertura minimo della componente connessa
-     * contenente la radice indicata, usando l'algoritmo di Prim.
-     *
-     * Gli archi ricevuti dalla mappa sono convertiti in archi non orientati.
-     * Se la mappa contiene lo stesso arco in entrambe le direzioni con pesi
-     * diversi, viene usato il peso minore.
-     */
     public GraphNotOriented<String> minimumSpanningTreeFrom(String radice) {
         if (!containsNode(radice)) {
             throw new IllegalArgumentException(
@@ -141,8 +141,6 @@ public final class DungeonMap {
             grafoNonOrientato.addNode(nodo);
         }
 
-        // La chiave canonica evita di aggiungere due volte lo stesso arco
-        // quando la mappa lo descrive in entrambe le direzioni.
         HashMap<String, Float> pesiArchi = new HashMap<>();
 
         for (Map.Entry<String, HashMap<String, Adiacenza<String>>> entry
@@ -174,7 +172,6 @@ public final class DungeonMap {
                     entry.getValue());
         }
 
-        // Prim calcola l'MST a partire da questa radice.
         return grafoNonOrientato.prim(radice);
     }
 

@@ -1,5 +1,4 @@
 public class Adiacenza<T> {
-
     private T nodo;
     private float peso;
 

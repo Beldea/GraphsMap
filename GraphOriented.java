@@ -11,8 +11,6 @@ public class GraphOriented<T> extends Graph<T> {
         nodes.get(source).put(dest, new Adiacenza<>(dest, weight));
     }
 
-    // Distanze minime da source verso tutti i nodi (pesi negativi ammessi).
-    // Nodi non raggiungibili: distance = infinito, prev = null.
     public HashMap<T, Distance<T>> bellman_ford(T source) {
         if (!nodes.containsKey(source)) {
             throw new IllegalArgumentException("Nodo sorgente inesistente: " + source);
@@ -26,7 +24,6 @@ public class GraphOriented<T> extends Graph<T> {
         }
         dist.get(source).setDistance(0);
 
-        // |V| - 1 rilassamenti di tutti gli archi
         for (int i = 1; i < keys.size(); i++) {
             boolean modificato = false;
             for (int j = 0; j < keys.size(); j++) {
@@ -46,7 +43,6 @@ public class GraphOriented<T> extends Graph<T> {
             if (!modificato) break;
         }
 
-        // un ulteriore rilassamento possibile => ciclo negativo
         for (int j = 0; j < keys.size(); j++) {
             T u = keys.get(j);
             if (dist.get(u).getDistance() == Float.POSITIVE_INFINITY) continue;
@@ -62,7 +58,6 @@ public class GraphOriented<T> extends Graph<T> {
         return dist;
     }
 
-    // Distanze minime da source verso tutti i nodi (solo pesi non negativi).
     public HashMap<T, Distance<T>> dijkstra(T source) {
         if (!nodes.containsKey(source)) {
             throw new IllegalArgumentException("Nodo sorgente inesistente: " + source);
@@ -79,7 +74,6 @@ public class GraphOriented<T> extends Graph<T> {
         HashSet<T> visitati = new HashSet<>();
 
         while (visitati.size() < keys.size()) {
-            // nodo non visitato con distanza minima
             T u = null;
             for (int i = 0; i < keys.size(); i++) {
                 T n = keys.get(i);
@@ -89,7 +83,6 @@ public class GraphOriented<T> extends Graph<T> {
                 }
             }
 
-            // i nodi rimasti non sono raggiungibili
             if (dist.get(u).getDistance() == Float.POSITIVE_INFINITY) break;
 
             visitati.add(u);
