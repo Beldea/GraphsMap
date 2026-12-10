@@ -4,7 +4,7 @@ import java.util.Random;
 
 public class MapClient {
 
-    private static final String HOST = "192.168.4.44";
+    private static final String HOST = "127.0.0.1";
     private static final int PORTA = 9000;
 
     public static void main(String[] args) throws IOException {
