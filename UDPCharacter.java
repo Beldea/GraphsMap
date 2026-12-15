@@ -12,7 +12,7 @@ public class UDPCharacter  extends Thread{
      * @throws SocketException
      */
     public UDPCharacter() throws SocketException {
-        socket = new DatagramSocket(6500);
+        socket = new DatagramSocket(9000);
     }
     public void run(){
     running = true;

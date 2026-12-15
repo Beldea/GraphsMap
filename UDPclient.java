@@ -17,7 +17,7 @@ public class UDPclient {
 
     public void sendData(String msg){
         buf = msg.getBytes();
-        DatagramPacket packet = new DatagramPacket(buf ,buf.length ,address, 6500 );
+        DatagramPacket packet = new DatagramPacket(buf ,buf.length ,address, 9000 );
         try {
             socket.send(packet);
         } catch (IOException e) {
